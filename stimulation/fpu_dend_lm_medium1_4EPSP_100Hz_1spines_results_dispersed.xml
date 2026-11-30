@@ -1,489 +1,387 @@
 <StimulationSet>
   <InjectionStim specieID="Ca" injectionSite="dend01:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend02:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend03:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend04:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend05:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend06:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend07:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend08:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend09:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend10:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend11:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend12:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend13:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend14:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend15:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend16:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend17:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend18:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend19:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend20:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend21:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend22:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend23:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend24:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend25:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend26:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend27:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend28:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend29:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend30:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend31:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend32:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend33:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend34:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend35:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend36:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend37:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend38:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend39:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend40:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend41:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend42:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend43:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend44:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend45:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend46:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend47:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend48:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend49:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend50:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="dend51:submembrane">
-    <rates>3004.00 1
-3014.00 2
-3041.00 1
-3050.00 0
+    <rates>3005.00 1
+3048.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="Ca" injectionSite="sa1[0].pointA">
-    <rates>3001.00 14
-3002.00 26
-3003.00 36
-3004.00 45
-3005.00 51
-3006.00 55
-3007.00 58
-3008.00 60
-3009.00 61
-3010.00 62
-3011.00 191
-3012.00 306
-3013.00 398
-3014.00 468
-3015.00 518
-3016.00 553
-3017.00 575
-3018.00 588
-3019.00 593
-3020.00 594
-3021.00 748
-3022.00 879
-3023.00 973
-3024.00 1036
-3025.00 1074
-3026.00 1093
-3027.00 1098
-3028.00 1094
-3029.00 1082
-3030.00 1065
-3031.00 1214
-3032.00 1336
-3033.00 1416
-3034.00 1461
-3035.00 1480
-3036.00 1482
-3037.00 1470
-3038.00 1449
-3039.00 1423
-3040.00 1393
-3041.00 1361
-3042.00 1327
-3043.00 1294
-3044.00 1260
-3045.00 1228
-3046.00 1196
-3047.00 1165
-3048.00 1134
-3049.00 1105
-3050.00 1077
-3051.00 1051
-3052.00 1025
-3053.00 1000
-3054.00 976
-3055.00 953
-3056.00 930
-3057.00 909
-3058.00 888
-3059.00 868
-3060.00 849
-3061.00 830
-3062.00 812
-3063.00 794
-3064.00 777
-3065.00 760
-3066.00 744
-3067.00 728
-3068.00 713
-3069.00 698
-3070.00 684
-3071.00 670
-3072.00 656
-3073.00 643
-3074.00 629
-3075.00 617
-3076.00 604
-3077.00 592
-3078.00 580
-3079.00 568
-3080.00 557
-3081.00 546
-3082.00 535
-3083.00 524
-3084.00 514
-3085.00 503
-3086.00 493
-3087.00 484
-3088.00 474
-3089.00 465
-3090.00 455
-3091.00 446
-3092.00 437
-3093.00 429
-3094.00 420
-3095.00 412
-3096.00 404
-3097.00 396
-3098.00 388
-3099.00 380
-3100.00 373
-3101.00 365
-3102.00 358
-3103.00 351
-3104.00 344
-3105.00 337
-3106.00 331
-3107.00 324
-3108.00 318
-3109.00 311
-3110.00 305
-3111.00 299
-3112.00 293
+    <rates>3001.00 20
+3002.00 43
+3003.00 64
+3004.00 79
+3005.00 90
+3006.00 97
+3007.00 101
+3008.00 102
+3009.00 101
+3010.00 99
+3011.00 353
+3012.00 590
+3013.00 774
+3014.00 906
+3015.00 994
+3016.00 1045
+3017.00 1068
+3018.00 1070
+3019.00 1056
+3020.00 1031
+3021.00 1434
+3022.00 1725
+3023.00 1912
+3024.00 2022
+3025.00 2075
+3026.00 2084
+3027.00 2060
+3028.00 2013
+3029.00 1949
+3030.00 1875
+3031.00 2325
+3032.00 2612
+3033.00 2769
+3034.00 2837
+3035.00 2844
+3036.00 2806
+3037.00 2737
+3038.00 2646
+3039.00 2542
+3040.00 2430
+3041.00 2315
+3042.00 2200
+3043.00 2088
+3044.00 1981
+3045.00 1878
+3046.00 1782
+3047.00 1691
+3048.00 1607
+3049.00 1528
+3050.00 1456
+3051.00 1388
+3052.00 1326
+3053.00 1269
+3054.00 1215
+3055.00 1166
+3056.00 1121
+3057.00 1078
+3058.00 1039
+3059.00 1003
+3060.00 969
+3061.00 937
+3062.00 907
+3063.00 879
+3064.00 853
+3065.00 828
+3066.00 805
+3067.00 782
+3068.00 761
+3069.00 741
+3070.00 722
+3071.00 704
+3072.00 687
+3073.00 670
+3074.00 654
+3075.00 639
+3076.00 624
+3077.00 610
+3078.00 596
+3079.00 583
+3080.00 570
+3081.00 558
+3082.00 546
+3083.00 534
+3084.00 523
+3085.00 511
+3086.00 501
+3087.00 490
+3088.00 480
+3089.00 470
+3090.00 460
+3091.00 451
+3092.00 442
+3093.00 433
+3094.00 424
+3095.00 415
+3096.00 407
+3097.00 399
+3098.00 391
+3099.00 383
+3100.00 375
+3101.00 367
+3102.00 360
+3103.00 353
+3104.00 346
+3105.00 339
+3106.00 332
+3107.00 325
+3108.00 319
+3109.00 313
+3110.00 306
+3111.00 300
+3112.00 294
 3113.00 288
-3114.00 282
-3115.00 276
-3116.00 271
-3117.00 265
-3118.00 260
-3119.00 255
-3120.00 250
-3121.00 245
-3122.00 240
-3123.00 235
+3114.00 283
+3115.00 277
+3116.00 272
+3117.00 266
+3118.00 261
+3119.00 256
+3120.00 251
+3121.00 246
+3122.00 241
+3123.00 236
 3124.00 231
-3125.00 226
+3125.00 227
 3126.00 222
-3127.00 217
+3127.00 218
 3128.00 213
 3129.00 209
 3130.00 205
@@ -491,13 +389,13 @@
 3132.00 197
 3133.00 193
 3134.00 189
-3135.00 185
+3135.00 186
 3136.00 182
 3137.00 178
-3138.00 174
+3138.00 175
 3139.00 171
 3140.00 168
-3141.00 164
+3141.00 165
 3142.00 161
 3143.00 158
 3144.00 155
@@ -543,7 +441,7 @@
 3184.00 70
 3185.00 68
 3186.00 67
-3187.00 65
+3187.00 66
 3188.00 64
 3189.00 63
 3190.00 62
@@ -556,8 +454,9 @@
 3197.00 54
 3198.00 53
 3199.00 52
-3200.00 50
-3201.00 49
+3200.00 51
+3201.00 50
+3202.00 49
 3203.00 48
 3204.00 47
 3205.00 46

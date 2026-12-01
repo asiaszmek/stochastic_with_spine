@@ -631,7 +631,7 @@ def make_distance_figs(directories, stim_dict, output, types, markers,
                     continue
         
                 dend_ca, time_dict = get_conc(my_data, specie, region_list, output)
-                head_ca, time_head_dict = get_conc(my_data, specie, ['head'], output)
+                head_ca, time_head_dict = get_conc(my_data, specie, ['PSD', 'head', 'neck'], output)
                 dt = time_dict["trial0"][1]-time_dict["trial0"][0]
                 t_start = int(t_init/dt)
                
@@ -752,7 +752,7 @@ def make_decay_figs(directories, stim_dict, output, types, markers,
                     continue
         
                 dend_ca, time_dict = get_conc(my_data, specie, region_list, output)
-                head_ca, time_head_dict = get_conc(my_data, specie, ['head'], output)
+                head_ca, time_head_dict = get_conc(my_data, specie, ['PSD', 'head', 'neck'], output)
                 dt = time_dict["trial0"][1]-time_dict["trial0"][0]
                 t_start = int(t_init/dt)
                

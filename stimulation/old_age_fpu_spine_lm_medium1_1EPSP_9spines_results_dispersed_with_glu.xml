@@ -1,14 +1,13 @@
 <StimulationSet>
-  <InjectionStim specieID="Ca" injectionSite="sa1[0].pointA">
+  <InjectionStim specieID="CaCbuf" injectionSite="sa1[0].pointA">
     <rates>3001.00 11
 3002.00 26
 3003.00 41
-3004.00 54
+3004.00 53
 3005.00 64
-3006.00 72
+3006.00 71
 3007.00 76
-3008.00 78
-3009.00 77
+3008.00 77
 3010.00 74
 3011.00 71
 3012.00 67

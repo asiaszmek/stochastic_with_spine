@@ -54,6 +54,7 @@
   <OutputSet filename = "Ca" dt="1.0">
     <OutputSpecie name="Ca"/>
     <OutputSpecie name="CaMCa4"/>
+    <OutputSpecie name="IP3"/>
     <OutputSpecie name="RyR2CaMO1"/>
     <OutputSpecie name="RyR2CaMO2"/>
     <OutputSpecie name="RyR2O1"/>

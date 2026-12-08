@@ -19,7 +19,7 @@
   -->
 
   <OutputSet filename = "PSD" region="PSD"  dt="0.25">
-    <OutputSpecie name="NMDARO"/>
+
     <OutputSpecie name="Glu"/>
     <OutputSpecie name="pmca2b"/>
     <OutputSpecie name="pmca2bCa"/>

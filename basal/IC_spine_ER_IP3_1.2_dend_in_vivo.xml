@@ -100,7 +100,6 @@
     <NanoMolarity specieID="STIM_2CaER" value="621"/>
     <NanoMolarity specieID="STIM_2" value="20"/>
     <NanoMolarity specieID="LeakER" value="0" />
-    <NanoMolarity specieID="NMDARCB" value="1801"/>
     
     <NanoMolarity specieID="IP3R"      value="0"     />
     <NanoMolarity specieID="Plc"                value="740"   />

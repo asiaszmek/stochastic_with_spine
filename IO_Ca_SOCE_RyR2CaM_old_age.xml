@@ -19,8 +19,6 @@
 -->
 
   <OutputSet filename = "PSD" region="PSD"  dt="0.25">
-     <OutputSpecie name="V"/>
-    <OutputSpecie name="NMDARO"/>
     <OutputSpecie name="Glu"/>
     <OutputSpecie name="CaMCa4"/>
     <OutputSpecie name="pmca2b"/>

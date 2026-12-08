@@ -138,11 +138,14 @@ flist_no_ER_spine_basal_old_age = [
     "Rxn_module_SERCA2.xml",
     "Rxn_module_RyR2_KeizerSmith.xml",
     "Rxn_module_SOCE.xml",
+    "Rxn_module_mGLuR.xml",
+    "Rxn_module_IP3R.xml",
+     "Rxn_module_GluBuf.xml",
     ]
 
 flist_no_ER_IP3_spine_basal_old_age = flist_no_ER_spine_basal_old_age + [
     "Rxn_module_mGLuR.xml",
-    "Rxn_module_IP3R.xml"
+    
     ]
 
 
@@ -160,6 +163,9 @@ flist_ER_IP3_spine_basal_old_age = flist_no_ER_IP3_spine_basal_old_age+ [
     "Rxn_module_RyR3CaM_KeizerSmith.xml",
     "Rxn_module_SERCA3.xml",
     "Rxn_module_RyR3.xml",
+    "Rxn_module_mGLuR.xml",
+    "Rxn_module_IP3R.xml",
+    "Rxn_module_GluBuf.xml",
     ]
 flist_ER_spine_basal_IP3 = flist_ER_spine_basal + [
     "Rxn_module_mGLuR.xml",
@@ -176,6 +182,9 @@ flist_ER_spine_basal_old_age = flist_no_ER_spine_basal_old_age + [
     "Rxn_module_RyR3CaM_KeizerSmith.xml",
     "Rxn_module_SERCA3.xml",
     "Rxn_module_RyR3.xml",
+    "Rxn_module_mGLuR.xml",
+    "Rxn_module_IP3R.xml",
+    "Rxn_module_GluBuf.xml",
     ]
 flist_ER_spine_stim = flist_ER_spine_basal 
 

@@ -51,7 +51,7 @@
 
   <SurfaceDensitySet>
     <PicoSD specieID="Leak" value="5"/>
-    <PicoSD specieID="CaOutLeak" value="1640"/>
+    <PicoSD specieID="CaOutLeak" value="1645"/>
     <PicoSD specieID="ncx" value="121"/>
     <PicoSD specieID="ncxCa" value="0"/>
     <PicoSD specieID="pmca1a" value="1000"/>

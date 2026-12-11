@@ -2171,6 +2171,11 @@
 3284.00 7
 3291.00 6
 3300.00 5
+3310.00 4
+3322.00 3
+3339.00 2
+3365.00 1
+3420.00 0
 </rates>
   </InjectionStim>
   <InjectionStim specieID="GluGlubuf" injectionSite="sa1[0].pointA">

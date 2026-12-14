@@ -19,8 +19,6 @@
   -->
   
   <OutputSet filename = "PSD"  region="PSD" dt="0.25">
-    <OutputSpecie name="V"/>
-    <OutputSpecie name="NMDARO"/>
     <OutputSpecie name="pmca2b"/>
     <OutputSpecie name="pmca2bCa"/>
     <OutputSpecie name="CaMCa4pmca2b"/>
@@ -54,6 +52,7 @@
   <OutputSet filename = "Ca" dt="1.0">
     <OutputSpecie name="Ca"/>
     <OutputSpecie name="CaMCa4"/>
+    <OutputSpecie name="IP3"/>
     <OutputSpecie name="RyR2CaMO1"/>
     <OutputSpecie name="RyR2CaMO2"/>
     <OutputSpecie name="RyR2O1"/>

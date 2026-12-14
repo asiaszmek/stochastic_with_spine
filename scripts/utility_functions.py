@@ -242,12 +242,34 @@ def get_regions(my_file):
 def get_concentrations_region_list(my_file, my_list, trial, out):
 
     grid_list = get_grid_list(my_file)
-    species = get_all_species(my_file)
+    species = get_all_species(my_file, output=out)
     idxs = sum_indices(my_file, my_list)
     vol = sum_volume(my_file, my_list)
     data = get_populations(my_file, trial=trial, output=out)
     numbers = data[:, idxs, :].sum(axis=1)
     return nano_molarity(numbers, vol)
+
+
+def get_spine_conc(my_file, specie, spine, out):
+    conc_dict = {}
+    time_dict = {}
+    my_region_list = ["PSD_" + spine, "head_" + spine, "neck_" + spine]
+    for trial in my_file.keys():
+        if trial == "model":
+            continue
+        try:
+            conc = get_concentrations_region_list(my_file, my_region_list,
+                                                  trial, out)
+            species = get_all_species(my_file,  output=out)
+
+            idx = species.index(specie)
+            time_dict[trial] = get_times(my_file, trial, output=out)
+            conc_dict[trial] = conc[:, idx]
+        except IOError:
+            print("Something wrong with", my_file)
+            break
+    return conc_dict, time_dict
+
 
 
 def get_concentrations(my_file, trial, out):
@@ -398,6 +420,7 @@ def get_conc(my_file, specie, region_list, output):
             pop, voxel = get_dynamics_in_region(my_file, specie,
                                                 region_list,
                                                 trial, output)
+   
             conc_dict[trial] = pop.T
             time = get_times(my_file, trial, output)
             time_dict[trial] = time
@@ -406,32 +429,38 @@ def get_conc(my_file, specie, region_list, output):
             break
     return conc_dict, time_dict
 
+def bi_exp(x, tau_rise, tau_decay):
+    return np.exp(-x/tau_decay) - np.exp(-x/tau_rise)
 
-def fit_exp(time, ca_conc, dt, duration=1000, t_init=3000):
+def bi_exp_wrap(x, A, tau_rise, tau_decay):
+    t_peak = tau_decay*tau_rise/(tau_decay-tau_rise)*np.log(tau_decay/tau_rise)
+    peak = bi_exp(t_peak, tau_rise, tau_decay)
+    
+    return A*bi_exp(x, tau_rise, tau_decay)/peak
 
-   
+
+def fit_exp(time, ca_conc, dt, duration=3500, t_init=3200):
+
+    if time[-1] < t_init:
+        return
     ca_conc_mean = ca_conc[:int(t_init/dt)].mean()
-    ca_conc = ca_conc[int(t_init/dt):] - ca_conc_mean
-    
-    time = time[int(t_init/dt):] - t_init
+    if ca_conc.max() < 2.5*ca_conc_mean:
+        return
+    ca_conc = ca_conc[int(t_init/dt):int((t_init+duration)/dt)] - ca_conc_mean
+    time = time[int(t_init/dt):int((t_init+duration)/dt)] - t_init
     try:
-        max_idx = ca_conc.argmax()
+        popt, pcov = curve_fit(bi_exp_wrap, time, ca_conc, p0=(ca_conc.max(),
+                                                          100, 600))
     except ValueError:
-        return 0
-    ca_conc_log = ca_conc[max_idx:duration+max_idx]
-    
-    new_time = time[max_idx:duration+max_idx]-time[max_idx]
-    try:
-        popt, pcov = curve_fit(lambda t, a, b, c: a*np.exp(-t/b)+c,
-                               new_time, ca_conc_log)
-    except ValueError:
-        return 0
-    except TypeError:
-        return 0
-    if popt[1] > 2000:
         return 
-    return popt[1]
-
+    except TypeError:
+        return
+    except RuntimeError:
+        return
+    if popt[0] < 0:
+        return
+   
+    return popt[1], popt[2]
 
 
 def get_distance(conc_dict, dt, t_init, stim_len, interval=700):
@@ -631,7 +660,8 @@ def make_distance_figs(directories, stim_dict, output, types, markers,
                     continue
         
                 dend_ca, time_dict = get_conc(my_data, specie, region_list, output)
-                head_ca, time_head_dict = get_conc(my_data, specie, ['head'], output)
+                head_ca, time_head_dict = get_spine_conc(my_data, specie, "sa1[0]",
+                                                         output)
                 dt = time_dict["trial0"][1]-time_dict["trial0"][0]
                 t_start = int(t_init/dt)
                
@@ -641,13 +671,13 @@ def make_distance_figs(directories, stim_dict, output, types, markers,
                 auch = np.zeros((trials))
                 for j, trial in enumerate(dend_ca.keys()):
                     if max_ca is True:
-                        auch[j] = head_ca[trial][1,:].max()/1000
+                        auch[j] = head_ca[trial].max()/1000
                     else:
                         if specie == "Ca":
-                            auch[j] = head_ca[trial][1, t_start:].sum()/(len(head_ca[trial][1, t_start:])*head_ca[trial][1,:t_start].mean())
+                            auch[j] = head_ca[trial:].sum()/(len(head_ca[trial:])*head_ca[trial][:t_start].mean())
                             
                         else:
-                            auch[j] = head_ca[trial][1, t_start:].sum()
+                            auch[j] = head_ca[trial][t_start:].sum()
                 spread, dend_max = get_distance(dend_ca, dt,
                                                 t_init=t_init,
                                                 stim_len=0)
@@ -709,9 +739,9 @@ def make_distance_figs(directories, stim_dict, output, types, markers,
 
 
 def make_decay_figs(directories, stim_dict, output, types, markers,
-                    fillstyles, t_init=3000,
+                    fillstyles, t_init=3100,
                     xlabel=r"Auc head/Auc basal",
-                    ylabel=r"Time decay ($\unit{\milli\second}$))",
+                    ylabel=r"Decay time ($\unit{\milli\second}$))",
                     max_ca=True, colors={}, specie="Ca"):
     if not colors:
         colors = {}
@@ -725,24 +755,16 @@ def make_decay_figs(directories, stim_dict, output, types, markers,
                              figsize=(len(stim_dict.keys())*5, 5))
     fig3, ax3 = plt.subplots(1, 1,
                              figsize=(5, 5))
-    dend_ca_dict_m = {}
-    dend_ca_dict_e = {}
-    t_decay_dict_m = {}
-    t_decay_dict_e = {}
     for k, dur in enumerate(stim_dict.keys()):
         for i, fname in  enumerate(directories):
             auc_head_m = []
             auc_head_e = []
             t_decay_m = []
             t_decay_e = []
-            dend_ca_m = []
-            dend_ca_e = []
-
-            if fname not in  dend_ca_dict_m:
-                 dend_ca_dict_m[fname] = []
-                 dend_ca_dict_e[fname] = []
-                 t_decay_dict_m[fname] = []
-                 t_decay_dict_e[fname] = []
+            t_rise_m = []
+            t_rise_e = []
+           
+                
             for inj in stim_dict[dur]:
                 print(fname % (dur, inj))
                 try:
@@ -751,9 +773,15 @@ def make_decay_figs(directories, stim_dict, output, types, markers,
                     print("Cound not open ", fname % (dur, inj))
                     continue
         
-                dend_ca, time_dict = get_conc(my_data, specie, region_list, output)
-                head_ca, time_head_dict = get_conc(my_data, specie, ['head'], output)
-                dt = time_dict["trial0"][1]-time_dict["trial0"][0]
+                dend_ca, time_dict = get_conc(my_data, specie, region_list,
+                                              output)
+                head_ca, time_head_dict = get_spine_conc(my_data, specie,
+                                                         "sa1[0]",
+                                                         output)
+                try:
+                    dt = time_dict["trial0"][1]-time_dict["trial0"][0]
+                except IndexError:
+                    continue
                 t_start = int(t_init/dt)
                
                 length = time_dict["trial0"][-1] - t_start
@@ -761,7 +789,7 @@ def make_decay_figs(directories, stim_dict, output, types, markers,
                 trials = len(dend_ca.keys())
                 auch = np.zeros((trials))
                 t_decay = np.zeros((trials))
-                dend_max = np.zeros((trials))
+                t_rise = np.zeros((trials))
 
                 for j, trial in enumerate(dend_ca.keys()):
                     if len(dend_ca[trial]) == 102:
@@ -769,31 +797,30 @@ def make_decay_figs(directories, stim_dict, output, types, markers,
                     else:
                         spine_idx = len(dend_ca[trial])//2
                     if max_ca is True:
-                        auch[j] = head_ca[trial][1,:].max()/1000
+                        auch[j] = head_ca[trial].max()/1000
                     else:
                         if specie == "Ca":
-                            auch[j] = head_ca[trial][1, t_start:].sum()/(len(head_ca[trial][1, t_start:])*head_ca[trial][1,:t_start].mean())
+                            auch[j] = head_ca[trial][t_start:].sum()/(len(head_ca[trial][ t_start:])*head_ca[trial][:t_start].mean())
                             
                         else:
-                            auch[j] = head_ca[trial][1, t_start:].sum()
+                            auch[j] = head_ca[trial][t_start:].sum()
                     stim_dend = dend_ca[trial][spine_idx,:]
-                    
-                    t_decay[j] = fit_exp(time_dict[trial], stim_dend,
-                                         dt, t_init=t_init)
-                    dend_max[j] = max(stim_dend)
-
+                    out = fit_exp(time_dict[trial], stim_dend,
+                                         dt, t_init=3050)
+                    if out is None:
+                       continue
+                    t_rise[j] = out[0]
+                    t_decay[j] = out[1]
+                if len(np.where(t_decay > 0)[0]) < len(t_decay)//2:
+                    continue
                 auc_head_m.append(auch.mean())
                 auc_head_e.append(auch.std()/trials**0.5)
-                dend_ca_dict_m[fname].append(dend_max.mean())
-                dend_ca_dict_e[fname].append(dend_max.std()/trials**0.5)
-                dend_ca_m.append(dend_max.mean())
-                dend_ca_e.append(dend_max.std()/trials**0.5)
-
                 t_decay_m.append(t_decay.mean())
                 t_decay_e.append(t_decay.std()/trials**0.5)
-                t_decay_dict_m[fname].append(t_decay.mean())
-                t_decay_dict_e[fname].append(t_decay.std()/trials**0.5)
 
+                t_rise_m.append(t_rise.mean())
+                t_rise_e.append(t_rise.std()/trials**0.5)
+            print(auc_head_m, t_rise_m, t_rise_e, t_decay_m, t_decay_e)    
             ax1[k].errorbar(auc_head_m, t_decay_m,xerr=auc_head_e,
                             yerr=t_decay_e,
                             ecolor=colors[fname],
@@ -802,7 +829,7 @@ def make_decay_figs(directories, stim_dict, output, types, markers,
                             color=colors[fname],
                             linewidth=0, elinewidth=1)
 
-            ax2[k].errorbar(auc_head_m, dend_ca_m, yerr=dend_ca_e,
+            ax2[k].errorbar(auc_head_m, t_rise_m, yerr=t_rise_e,
                             xerr=auc_head_e,
                             label=types[i], marker=markers[i],
                             fillstyle=fillstyles[i], color="tab:blue",
@@ -820,224 +847,17 @@ def make_decay_figs(directories, stim_dict, output, types, markers,
             
         ax1[k].set_ylabel(ylabel)
         ax1[k].set_xlabel(xlabel)
-        ax2[k].set_ylabel(r"$\mathrm{max\left(%s_{dend}^{2+}\right)}\, (\unit{\nano\Molar})$" % specie)
+        ax2[k].set_ylabel(r"Rise time  ($\unit{\milli\second}$))")
         ax2[k].set_xlabel(xlabel)
 
-    for i, key in enumerate(t_decay_dict_m.keys()):
-         ax3.errorbar(dend_ca_dict_m[key], t_decay_dict_m[key],
-                      xerr=dend_ca_dict_e[key],
-                      yerr=t_decay_dict_e[key],
-                      label=types[i], marker=markers[i],
-                      fillstyle=fillstyles[i], color="tab:blue",
-                      linewidth=0, elinewidth=1)
-
-    ax3.set_xlabel(r"$\mathrm{max\left(%s_{dend}^{2+}\right)}\, (\unit{\nano\Molar})$" % specie)
-    ax3.set_ylabel(ylabel)
     pretty_axis(ax1)
     pretty_axis(ax2)
     
     ax1[1].legend()
     ax2[0].legend()
-    ax3.legend()
-    return fig1, fig2, fig3
+
+    return fig1, fig2
 
 
-def area_over_250_mean(directories, stim_dict, output, types, markers,
-                         fillstyles, length=42, spine_idx=21, t_init=3000,
-                         xlabel=r"Auc head/Auc basal",
-                         ylabel=r"Auc dendrite/Auc basal", max_ca=False):
-    if max_ca:
-        xlabel = r"$\mathrm{max\left(Ca_{head}^{2+}\right)}\, (\unit{\micro\Molar})$"
-    fig1, ax1 = plt.subplots(1, len(stim_dict.keys()),
-                             figsize=(len(stim_dict.keys())*5, 5))
-    fig2, ax2 = plt.subplots(1, len(stim_dict.keys()),
-                              figsize=(len(stim_dict.keys())*5, 5))
-    for k, dur in enumerate(stim_dict.keys()):
-        
-        
-        
-        for i, fname in  enumerate(directories):
-            auc_head_m = []
-            auc_head_e = []
-            spread_m = []
-            spread_e = []
-            for inj in stim_dict[dur]:
-                print(fname % (dur, inj))
-                try:
-                    my_data = h5py.File(fname % (dur, inj))
-                except FileNotFoundError:
-                    print("Cound not open ", fname % (dur, inj))
-                    continue
-        
-                dend_ca, time_dict = get_conc(my_data, "Ca", ["dend11"], output)
-                head_ca, time_head_dict = get_conc(my_data, "Ca", ['head'], output)
-                dt = time_dict["trial0"][1]-time_dict["trial0"][0]
-                t_start = int(t_init/dt)
-               
-                length = time_dict["trial0"][-1] - t_start
-         
-                trials = len(dend_ca.keys())
-                auch = np.zeros((trials))
-                for j, trial in enumerate(dend_ca.keys()):
-                    if max_ca is True:
-                        auch[j] = head_ca[trial][1,:].max()/1000
-                    else:
-                        auch[j] = head_ca[trial][1, t_start:].sum()/(len(head_ca[trial][1, t_start:])*head_ca[trial][1,:t_start].mean())
-                    
-                spread = get_blob(dend_ca, dt, t_init=t_init,
-                                  stim_len=int(dur),
-                                  spine_idx=spine_idx)
-                auc_head_m.append(auch.mean())
-                
-                auc_head_e.append(auch.std()/trials**0.5)
-                spread_m.append(spread.mean())
-                spread_e.append(spread.std()/trials**0.5)
-                ax2[k].plot(auch, spread,label=types[i],
-                            marker=markers[i],
-                            fillstyle=fillstyles[i], color="tab:blue",
-                            linewidth=0, elinewidth=1)
-            print(auc_head_m, spread_m, spread_e)
-            ax1[k].errorbar(auc_head_m, spread_m, spread_e,
-                            label=types[i], marker=markers[i],
-                            fillstyle=fillstyles[i], color="tab:blue",
-                            linewidth=0, elinewidth=1)
-        ax1[k].set_title("Stimulation %s"% dur)      
-        ax2[k].set_title("Stimulation %s"% dur)      
-        ax1[k].set_ylabel(ylabel)
-        ax1[k].set_xlabel(xlabel)
-        ax2[k].set_ylabel(ylabel)
-        ax2[k].set_xlabel(xlabel)
-
-    pretty_axis(ax1)
-    pretty_axis(ax2)
-    ax1[0].legend()
-    ax2[0].legend()
-    return fig1
 
 
-def max_vs_auc_head_neck_dend(directories, stim_dict, output, types, markers,
-                              fillstyles, which_dend=["dend25"],
-                              t_init=3000, specie="Ca"):
-    fig_dh, ax_dh = plt.subplots(1, len(stim_dict.keys()),
-                                 figsize=(len(stim_dict.keys())*5, 5))
-    fig_max_dh, ax_max_dh = plt.subplots(1, len(stim_dict.keys()),
-                                          figsize=(len(stim_dict.keys())*5, 5))
-    fig_nh, ax_nh = plt.subplots(1, len(stim_dict.keys()),
-                                 figsize=(len(stim_dict.keys())*5, 5))
-    for k, dur  in enumerate(stim_dict.keys()):
-         
-        for i, fname in enumerate(directories):
-            auc_head_m = []
-            auc_neck_m = []
-            auc_dend_m = []
-            max_head_m = []
-            max_dend_m = []
-            auc_head_e = []
-            auc_neck_e = []
-            auc_dend_e = []
-            max_head_e = []
-            max_dend_e = []
-            for inj in stim_dict[dur]:
-              
-                print(fname % (dur, inj))
-                try:
-                    my_data = h5py.File(fname % (dur, inj))
-                except FileNotFoundError:
-                    print("Cound not open ", fname % (dur, inj))
-                    continue
-        
-                dend_ca, time_dict = get_conc(my_data, specie,
-                                              which_dend, output)
-                head_ca, time_head_dict = get_conc(my_data, specie, ['head'],
-                                                   output)
-                neck_ca, time_head_dict = get_conc(my_data, specie, ['neck'],
-                                                   output)
-                try:
-                    dt = time_dict["trial0"][1]-time_dict["trial0"][0]
-                except IndexError:
-                    print("Cound not open ", fname % (dur, inj))
-                    continue
-                    
-                t_start = int(t_init/dt)
-               
-                length = time_dict["trial0"][-1] - t_start
-                
-                trials = len(dend_ca.keys())
-                auch = np.zeros((trials))
-                aucn = np.zeros((trials))
-                aucd = np.zeros((trials))
-                maxh = np.zeros((trials))
-                maxd = np.zeros((trials))
-              
-
-                for j, trial in enumerate(dend_ca.keys()):
-                    try: 
-                        maxh[j] = head_ca[trial][1, t_start:].max()/1000
-                    except ValueError:
-                        break
-                    maxd[j] = dend_ca[trial][:, t_start:].mean(axis=0).max()
-                    if specie == "Ca":
-                        auch[j] = head_ca[trial][1, t_start:].sum()/(len(head_ca[trial][1, t_start:])*head_ca[trial][1,:t_start].mean())
-                        aucn[j] = neck_ca[trial][:, t_start:].sum()/(len(head_ca[trial][1, t_start:])*neck_ca[trial][:,:t_start].mean())
-                        aucd[j] = dend_ca[trial][1, t_start:].sum()/(len(head_ca[trial][1, t_start:])*dend_ca[trial][1, :t_start].mean())
-                    else:
-                        auch[j] = head_ca[trial][1, t_start:].sum()
-                        aucn[j] = neck_ca[trial][:, t_start:].sum()
-                        aucd[j] = dend_ca[trial][1, t_start:].sum()
-                                                                
-                                                                    
-                    
-             
-                auc_head_m.append(auch.mean())
-                auc_neck_m.append(aucn.mean())
-                auc_dend_m.append(aucd.mean())
-                max_head_m.append(maxh.mean())
-                max_dend_m.append(maxd.mean())
-                auc_head_e.append(auch.std()/trials**0.5)
-                auc_neck_e.append(aucn.std()/trials**0.5)
-                auc_dend_e.append(aucd.std()/trials**0.5)
-                max_head_e.append(maxh.std()/trials**0.5)
-                max_dend_e.append(maxd.std()/trials**0.5)
-
-              
-                
-            ax_max_dh[k].errorbar(x=max_head_m, y=max_dend_m,
-                                  xerr=max_head_e,
-                                  yerr=max_dend_e,
-                                  label=types[i],
-                                  marker=markers[i],
-                                  fillstyle=fillstyles[i],
-                                  color="tab:blue", linewidth=0,
-                                  elinewidth=1)
-            ax_dh[k].errorbar(x=auc_head_m, y=auc_dend_m,
-                              xerr=auc_head_e, yerr=auc_dend_e,
-                              label=types[i], marker=markers[i],
-                              fillstyle=fillstyles[i], color="tab:blue",
-                              linewidth=0, elinewidth=1)
-            ax_nh[k].errorbar(x=auc_head_m, y=auc_neck_m,
-                              xerr=auc_head_e,
-                              yerr=auc_neck_e, label=types[i],
-                              marker=markers[i],
-                              fillstyle=fillstyles[i],
-                              color="tab:blue", linewidth=0,
-                              elinewidth=1)
-
-           
-        if not k:
-            ax_max_dh[k].set_ylabel(r"Max dend %s ($\unit{\nano\Molar}$)"
-                                    % specie)
-            ax_dh[k].set_ylabel("Auc dend %s/Auc basal" % specie)
-            ax_nh[k].set_ylabel("Auc neck %s/Auc basal" % specie)                
-        ax_max_dh[k].set_xlabel(r"Max head %s ($\unit{\micro\Molar}$)" % specie)
-        ax_dh[k].set_xlabel("Auc head %s/Auc basal" % specie)
-        ax_nh[k].set_xlabel("Auc head %s/Auc basal" % specie)
-        ax_max_dh[k].set_title("Stimulation %s"% dur)
-        ax_dh[k].set_title("Stimulation %s"% dur)
-        ax_nh[k].set_title("Stimulation %s"% dur)
-    #pretty_axis(ax_max_dh)
-    #pretty_axis(ax_dh)
-    #pretty_axis(ax_nh)
-    ax_max_dh[0].legend()         
-    ax_dh[0].legend()
-    ax_nh[0].legend()
-    return fig_dh, fig_max_dh, fig_nh

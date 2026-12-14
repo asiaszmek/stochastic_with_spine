@@ -841,7 +841,7 @@
     <Product specieID="Ca"/>
 
     <forwardRate> 8e-5 </forwardRate>
-    <reverseRate> 8e-05      </reverseRate>
+    <reverseRate> 2e-05      </reverseRate>
     <Q10>   0.2   </Q10>
    </Reaction>
     
@@ -891,7 +891,7 @@
     <Product specieID="Ca"/>
 
     <forwardRate> 8e-5 </forwardRate>
-    <reverseRate> 8e-05      </reverseRate>
+    <reverseRate> 2e-05      </reverseRate>
     <Q10>   0.2   </Q10>
    </Reaction>
     
@@ -1146,7 +1146,7 @@
      <Product specieID="RyR2CaMO1"/>
      <Product specieID="Ca"/>
     <forwardRate>5e-3</forwardRate>
-    <reverseRate>5e-3</reverseRate>
+    <reverseRate>1.25e-3</reverseRate>
     </Reaction>
   <Reaction name="RyR2CaMflux2" id="RyR2CaMflux2">
      <Reactant specieID="RyR2CaMO2"/>
@@ -1154,7 +1154,7 @@
      <Product specieID="RyR2CaMO2"/>
      <Product specieID="Ca"/>
     <forwardRate>5e-3</forwardRate>
-    <reverseRate>5e-3</reverseRate>
+    <reverseRate>1.25e-3</reverseRate>
   </Reaction>
 
 <Specie name="RyR3CaM" id="RyR3CaM" kdiff="0" kdiffunit="mu2/s"/>
@@ -1218,7 +1218,7 @@
      <Product specieID="RyR3CaMO1"/>
      <Product specieID="Ca"/>
     <forwardRate>5e-3</forwardRate>
-    <reverseRate>5e-3</reverseRate>
+    <reverseRate>1.25e-3</reverseRate>
   </Reaction>
   <Reaction name="RyR3CaMflux2" id="RyR3CaMflux2">
      <Reactant specieID="RyR3CaMO2"/>
@@ -1226,7 +1226,7 @@
      <Product specieID="RyR3CaMO2"/>
      <Product specieID="Ca"/>
     <forwardRate>5e-3</forwardRate>
-    <reverseRate>5e-3</reverseRate>
+    <reverseRate>1.25e-3</reverseRate>
   </Reaction>
 <Specie name="RyR2" id="RyR2" kdiff="0" kdiffunit="mu2/s"/>
   <Specie name="RyR2C1" id="RyR2C1" kdiff="0" kdiffunit="mu2/s"/>
@@ -1288,7 +1288,7 @@
      <Product specieID="RyR2O1"/>
      <Product specieID="Ca"/>
     <forwardRate>5e-3</forwardRate>
-    <reverseRate>5e-3</reverseRate>
+    <reverseRate>1.25e-3</reverseRate>
   </Reaction>
   <Reaction name="RyR2flux2" id="RyR2flux2">
      <Reactant specieID="RyR2O2"/>
@@ -1296,7 +1296,7 @@
      <Product specieID="RyR2O2"/>
      <Product specieID="Ca"/>
     <forwardRate>5e-3</forwardRate>
-    <reverseRate>5e-3</reverseRate>
+    <reverseRate>1.25e-3</reverseRate>
   </Reaction>
     
 <Specie name="RyR3" id="RyR3" kdiff="0" kdiffunit="mu2/s"/>
@@ -1360,7 +1360,7 @@
      <Product specieID="RyR3O1"/>
      <Product specieID="Ca"/>
     <forwardRate>5e-3</forwardRate>
-    <reverseRate>5e-3</reverseRate>
+    <reverseRate>1.25e-3</reverseRate>
     </Reaction>
   <Reaction name="RyR3flux2" id="RyR3flux2">
      <Reactant specieID="RyR3O2"/>
@@ -1368,7 +1368,7 @@
      <Product specieID="RyR3O2"/>
      <Product specieID="Ca"/>
     <forwardRate>5e-3</forwardRate>
-    <reverseRate>5e-3</reverseRate>
+    <reverseRate>1.25e-3</reverseRate>
   </Reaction>
 
     

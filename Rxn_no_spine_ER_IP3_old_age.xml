@@ -375,7 +375,7 @@
      <Product specieID="RyR2CaMO1"/>
      <Product specieID="Ca"/>
     <forwardRate>5e-3</forwardRate>
-    <reverseRate>5e-3</reverseRate>
+    <reverseRate>1.25e-3</reverseRate>
     </Reaction>
   <Reaction name="RyR2CaMflux2" id="RyR2CaMflux2">
      <Reactant specieID="RyR2CaMO2"/>
@@ -383,7 +383,7 @@
      <Product specieID="RyR2CaMO2"/>
      <Product specieID="Ca"/>
     <forwardRate>5e-3</forwardRate>
-    <reverseRate>5e-3</reverseRate>
+    <reverseRate>1.25e-3</reverseRate>
   </Reaction>
 
 <Specie name="Cyt_SERCA" id="Cyt_SERCA" kdiff="0" kdiffunit="mu2/s"/>
@@ -500,7 +500,7 @@
      <Product specieID="RyR2O1"/>
      <Product specieID="Ca"/>
     <forwardRate>5e-3</forwardRate>
-    <reverseRate>5e-3</reverseRate>
+    <reverseRate>1.25e-3</reverseRate>
   </Reaction>
   <Reaction name="RyR2flux2" id="RyR2flux2">
      <Reactant specieID="RyR2O2"/>
@@ -508,7 +508,7 @@
      <Product specieID="RyR2O2"/>
      <Product specieID="Ca"/>
     <forwardRate>5e-3</forwardRate>
-    <reverseRate>5e-3</reverseRate>
+    <reverseRate>1.25e-3</reverseRate>
   </Reaction>
     
 <Specie name="PMJ" id="PMJ" kdiff="0." kdiffunit="mu2/s"/>
@@ -1134,12 +1134,50 @@
     <Product specieID="Ca"/>
 
     <forwardRate> 8e-5 </forwardRate>
-    <reverseRate> 8e-05      </reverseRate>
+    <reverseRate> 2e-05      </reverseRate>
     <Q10>   0.2   </Q10>
    </Reaction>
     
 
- <Specie name="CaCbuf" id="CaCbuf" kdiff="10" kdiffunit="mu2/s"/>
+ <Specie name="GluOut" id="GluOut" kdiff="320" kdiffunit="mu2/s"/>
+  <Specie name="GluBuf" id="GluBuf" kdiff="320" kdiffunit="mu2/s"/>
+  <Specie name="GluGlubuf" id="GluGlubuf" kdiff="320" kdiffunit="mu2/s"/>
+  <Specie name="Glubuf" id="Glubuf" kdiff="320" kdiffunit="mu2/s"/>
+<Reaction name="Glu--GluOut" id="Glu--GluOut">
+    <Reactant specieID="Glu"/>
+    <Product specieID="GluOut"/>
+  
+    <forwardRate>1e-3</forwardRate>
+    <reverseRate>4e-9</reverseRate>
+    <Q10>0.2</Q10>
+  </Reaction>
+
+  
+ 
+  <Reaction name="GluOut+GluBuf--NULL" id="GluOut_buf--NULL">
+    <Reactant specieID="Glu"/>
+    <Reactant specieID="GluBuf"/>
+    <forwardRate>5e-02</forwardRate>
+    <reverseRate>0</reverseRate>
+  </Reaction>
+
+  <Reaction name="GluGlubufGlu+Glubuf" id="GluGlubufGlu+Glubuf">
+    <Reactant specieID="GluGlubuf"/>
+    <Product specieID="Glubuf"/>
+    <Product specieID="Glu"/>
+    <forwardRate>20e-03</forwardRate>
+    <reverseRate>0</reverseRate>
+  </Reaction>
+  
+  <Reaction name="GluOut+GlubufNULL" id="GluOut_GlubufNULL">
+    <Reactant specieID="GluOut"/>
+    <Reactant specieID="Glubuf"/>
+    <forwardRate>1e-05</forwardRate>
+    <reverseRate>0</reverseRate>
+  </Reaction>
+
+  
+<Specie name="CaCbuf" id="CaCbuf" kdiff="10" kdiffunit="mu2/s"/>
   <Specie name="Cbuf" id="Cbuf" kdiff="10" kdiffunit="mu2/s"/>
   <Specie name="CaBCa" id="CaBCa" kdiff="10" kdiffunit="mu2/s"/>
   <Specie name="CaB" id="CaB" kdiff="10" kdiffunit="mu2/s"/>

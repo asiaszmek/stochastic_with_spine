@@ -67,7 +67,7 @@
      <Product specieID="RyR3O1"/>
      <Product specieID="Ca"/>
     <forwardRate>5e-3</forwardRate>
-    <reverseRate>5e-3</reverseRate>
+    <reverseRate>1.25e-3</reverseRate>
     </Reaction>
   <Reaction name = "RyR3flux2" id="RyR3flux2">
      <Reactant specieID="RyR3O2"/>
@@ -75,7 +75,7 @@
      <Product specieID="RyR3O2"/>
      <Product specieID="Ca"/>
     <forwardRate>5e-3</forwardRate>
-    <reverseRate>5e-3</reverseRate>
+    <reverseRate>1.25e-3</reverseRate>
   </Reaction>
 
     

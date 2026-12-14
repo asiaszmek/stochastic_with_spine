@@ -7,11 +7,11 @@
    viewBox="0 0 225.91972 91.481827"
    version="1.1"
    id="svg1"
-   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   inkscape:version="1.1.2 (0a00cf5339, 2022-02-04)"
    sodipodi:docname="thin_short_dend.svg"
-   inkscape:export-filename="../../bitmapa.png"
-   inkscape:export-xdpi="96.6"
-   inkscape:export-ydpi="96.6"
+   inkscape:export-filename="/home/jszmek/stochastic_with_spine/figs/thin_short_dend.png"
+   inkscape:export-xdpi="96.599998"
+   inkscape:export-ydpi="96.599998"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -27,15 +27,16 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      inkscape:zoom="0.71268238"
-     inkscape:cx="491.10236"
+     inkscape:cx="444.79842"
      inkscape:cy="134.70236"
-     inkscape:window-width="1920"
-     inkscape:window-height="1011"
+     inkscape:window-width="2560"
+     inkscape:window-height="1391"
      inkscape:window-x="0"
-     inkscape:window-y="0"
+     inkscape:window-y="25"
      inkscape:window-maximized="1"
      inkscape:current-layer="layer1"
-     showgrid="false" />
+     showgrid="false"
+     inkscape:pageshadow="2" />
   <defs
      id="defs1">
     <marker
@@ -199,7 +200,10 @@
      id="layer1"
      transform="translate(25.135428,-112.97709)">
     <g
-       id="g6">
+       id="g6"
+       inkscape:export-filename="/home/jszmek/stochastic_with_spine/figs/thin_short_dend.png"
+       inkscape:export-xdpi="96.599998"
+       inkscape:export-ydpi="96.599998">
       <g
          id="g2"
          transform="translate(57.676481,194.10359)">
@@ -451,12 +455,15 @@
            y="236.65131"
            x="43.523415"
            style="font-style:normal;font-weight:normal;font-size:7.05556px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.163711;stroke-linecap:butt;stroke-linejoin:round"
-           xml:space="preserve"><tspan
+           xml:space="preserve"
+           inkscape:export-filename="/home/jszmek/stochastic_with_spine/figs/thin_short_dend.png"
+           inkscape:export-xdpi="96.599998"
+           inkscape:export-ydpi="96.599998"><tspan
              style="font-size:7.05556px;stroke-width:0.163711;stroke-linecap:butt;stroke-linejoin:round"
              y="236.65131"
              x="43.523415"
              id="tspan1247-6-6"
-             sodipodi:role="line">21 μm</tspan></text>
+             sodipodi:role="line">51 μm</tspan></text>
       </g>
     </g>
   </g>

@@ -41,7 +41,7 @@ if __name__ == '__main__':
                                                 max_ca=True,specie=specie)
     fig1.savefig("Spatial_spread_Ltype_%s.png" % specie, dpi=100,
                  bbox_inches="tight")
-    fig1.savefig("Head_%s_vs_dend_%s_Ltype.png" % (specie, specie), dpi=100,
+    fig2.savefig("Head_%s_vs_dend_%s_Ltype.png" % (specie, specie), dpi=100,
                  bbox_inches="tight")
     fig3.savefig("Dend_%s_spatial_spread_Ltype.png" %specie, dpi=100,
                  bbox_inches="tight")

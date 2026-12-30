@@ -633,6 +633,9 @@ def make_distance_figs(directories, stim_dict, output, types, markers,
                              figsize=(len(stim_dict.keys())*5, 5))
     fig3, ax3 = plt.subplots(1, 1,
                              figsize=(5, 5))
+    if len(stim_dict.keys()) == 1:
+        ax1 = [ax1]
+        ax2 = [ax2]
     dend_ca_dict_m = {}
     dend_ca_dict_e = {}
     spread_dict_m = {}
@@ -721,8 +724,8 @@ def make_distance_figs(directories, stim_dict, output, types, markers,
          
     ax1[0].set_title(r"1 EPSP")
     ax2[0].set_title(r"1 EPSP")
-    ax1[1].set_title(r"4 EPSP at 100 Hz")
-    ax2[1].set_title(r"4 EPSP at 100 Hz")
+    ax1[-1].set_title(r"4 EPSP at 100 Hz")
+    ax2[-1].set_title(r"4 EPSP at 100 Hz")
     ax1[0].set_ylabel(ylabel)
     ax1[0].set_xlabel(xlabel)
     ax2[0].set_ylabel(r"$\mathrm{max\left(%s_{dend}^{2+}\right)}\, (\unit{\nano\Molar})$" % specie)
@@ -732,7 +735,7 @@ def make_distance_figs(directories, stim_dict, output, types, markers,
     pretty_axis(ax1)
     pretty_axis(ax2)
     
-    ax1[1].legend()
+    ax1[-1].legend()
     ax2[0].legend()
     ax3.legend()
     return fig1, fig2, fig3
@@ -755,6 +758,10 @@ def make_decay_figs(directories, stim_dict, output, types, markers,
                              figsize=(len(stim_dict.keys())*5, 5))
     fig3, ax3 = plt.subplots(1, 1,
                              figsize=(5, 5))
+    if len(stim_dict.keys()) == 1:
+        ax1 = [ax1]
+        ax2 = [ax2]
+
     for k, dur in enumerate(stim_dict.keys()):
         for i, fname in  enumerate(directories):
             auc_head_m = []
@@ -853,7 +860,7 @@ def make_decay_figs(directories, stim_dict, output, types, markers,
     pretty_axis(ax1)
     pretty_axis(ax2)
     
-    ax1[1].legend()
+    ax1[-1].legend()
     ax2[0].legend()
 
     return fig1, fig2

@@ -234,21 +234,21 @@
     <Reactant specieID="CaM"/>
     <Product specieID="CaM_1_0"/>
     <forwardRate>2.137e-05</forwardRate>
-    <reverseRate>0.0398</reverseRate>
+    <reverseRate>0.0589</reverseRate>
   </Reaction>
   <Reaction name="reaction3" id="reaction3">
     <Reactant specieID="Ca"/>
     <Reactant specieID="CaM_0_1"/>
     <Product specieID="CaM_1_1"/>
     <forwardRate>2.137e-05</forwardRate>
-    <reverseRate>0.0398</reverseRate>
+    <reverseRate>0.0589</reverseRate>
   </Reaction>
   <Reaction name="reaction5" id="reaction5">
     <Reactant specieID="Ca"/>
     <Reactant specieID="CaMCa2N"/>
     <Product specieID="CaM_1_2"/>
     <forwardRate>2.137e-05</forwardRate>
-    <reverseRate>0.0398</reverseRate>
+    <reverseRate>0.0589</reverseRate>
   </Reaction>
   <Reaction name="reaction7" id="reaction7">
     <Reactant specieID="Ca"/>
